@@ -1,0 +1,259 @@
+/* =========================================================
+   GLOBALS.CSS – Design tokens, resets, utilities
+   ========================================================= */
+
+/* ---------- Google Fonts are loaded in index.html ---------- */
+
+/* ---------- CSS Variables (Dark theme default) ---------- */
+:root {
+  /* Backgrounds */
+  --bg:           #0a0a0f;
+  --bg-2:         #111118;
+  --bg-card:      #15151e;
+  --bg-card-hover:#1c1c28;
+
+  /* Borders */
+  --border:       rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.15);
+
+  /* Text */
+  --text-primary:   #f0eff5;
+  --text-secondary: #9490aa;
+  --text-muted:     #5a5670;
+
+  /* Accent palette */
+  --accent-1:  #7c6af7;
+  --accent-2:  #e96bf5;
+  --accent-3:  #43e8d8;
+
+  /* Gradients */
+  --grad-main:  linear-gradient(135deg, #7c6af7 0%, #e96bf5 100%);
+  --grad-teal:  linear-gradient(135deg, #43e8d8 0%, #7c6af7 100%);
+  --grad-warm:  linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+
+  /* Glow helpers */
+  --glow-1: rgba(124,106,247,0.15);
+  --glow-2: rgba(233,107,245,0.10);
+  --glow-3: rgba(67,232,216,0.10);
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius:    16px;
+  --radius-xl: 24px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Light theme overrides ---------- */
+[data-theme="light"] {
+  --bg:           #f5f4ff;
+  --bg-2:         #ededfa;
+  --bg-card:      #ffffff;
+  --bg-card-hover:#f8f7ff;
+  --border:       rgba(0,0,0,0.07);
+  --border-hover: rgba(0,0,0,0.15);
+  --text-primary:   #12101f;
+  --text-secondary: #4a4668;
+  --text-muted:     #8580a0;
+  --glow-1: rgba(124,106,247,0.08);
+  --glow-2: rgba(233,107,245,0.06);
+  --glow-3: rgba(67,232,216,0.06);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+  cursor: none;         /* custom cursor handles this */
+}
+
+/* For touch / mobile – restore normal cursor */
+@media (hover: none) {
+  body { cursor: auto; }
+  #cursor-dot, #cursor-ring { display: none; }
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font-family: var(--font-body); }
+ul { list-style: none; }
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb {
+  background: var(--accent-1);
+  border-radius: 3px;
+}
+
+/* ---------- Custom Cursor ---------- */
+#cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--accent-1);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+
+#cursor-ring {
+  width: 32px; height: 32px;
+  border: 1.5px solid var(--accent-1);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s, height 0.25s, border-color 0.2s;
+  opacity: 0.6;
+}
+
+/* ---------- Scroll Progress Bar ---------- */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: var(--grad-main);
+  z-index: 1001;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: var(--accent-1);
+  color: white;
+}
+
+/* ---------- Utility classes ---------- */
+.grad-text {
+  background: var(--grad-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.section-label {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.75rem; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-1); font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.section-label::before {
+  content: '';
+  flex-shrink: 0;
+  width: 24px; height: 2px;
+  background: var(--grad-main); border-radius: 2px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 540px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  background: var(--grad-main);
+  color: white; font-weight: 500; font-size: 0.95rem;
+  border-radius: 100px; border: none; cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 0 4px 24px rgba(124,106,247,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(124,106,247,0.45);
+}
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  color: var(--text-primary); font-weight: 500; font-size: 0.95rem;
+  border-radius: 100px;
+  border: 1px solid var(--border-hover);
+  cursor: pointer;
+  background: var(--bg-card);
+  transition: all var(--transition);
+}
+.btn-outline:hover {
+  border-color: var(--accent-1);
+  color: var(--accent-1);
+  transform: translateY(-2px);
+}
+
+/* ---------- Loading Screen ---------- */
+.loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1.5rem;
+  transition: opacity 0.5s ease;
+}
+.loading-logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem; font-weight: 800;
+  background: var(--grad-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.loading-bar-track {
+  width: 200px; height: 3px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+.loading-bar-fill {
+  height: 100%; background: var(--grad-main); border-radius: 2px;
+  animation: loadBar 1.5s ease forwards;
+}
+@keyframes loadBar { from { width: 0; } to { width: 100%; } }
+
+/* ---------- Responsive helpers ---------- */
+@media (max-width: 640px) {
+  .section-wrapper { padding: 4rem 1.25rem; }
+}

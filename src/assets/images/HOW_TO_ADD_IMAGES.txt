@@ -1,0 +1,15 @@
+Place your images in this folder:
+
+  profile.jpg      ← Your profile photo (square crop works best)
+  wikipedia.png    ← Screenshot of Wikipedia Search App  
+  expense.png      ← Screenshot of Expense Tracker
+  finance.png      ← Screenshot of Financial Dashboard
+
+Then update src/data/portfolioData.js:
+
+  profilePic: require('./assets/images/profile.jpg'),
+
+  And for each project:
+  image: require('../assets/images/wikipedia.png'),
+
+Recommended screenshot size: 1200 x 700 px

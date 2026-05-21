@@ -1,0 +1,69 @@
+/* =========================================================
+   About.css
+   ========================================================= */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 3.5rem; align-items: start;
+}
+
+/* ── Stat card ── */
+.about-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  position: relative; overflow: hidden;
+}
+.about-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--grad-main);
+}
+
+.about-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-box {
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.1rem; text-align: center;
+}
+.stat-number {
+  font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; line-height: 1;
+}
+.stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+/* Profile rows */
+.about-profile-rows { display: flex; flex-direction: column; gap: 0.85rem; }
+.profile-row {
+  display: flex; align-items: center; gap: 0.85rem;
+}
+.profile-row-icon {
+  width: 44px; height: 44px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.profile-row-title { font-weight: 600; font-size: 0.9rem; }
+.profile-row-sub   { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ── Text column ── */
+.about-text p {
+  font-size: 1.02rem; line-height: 1.8;
+  color: var(--text-secondary); margin-bottom: 1.2rem;
+}
+.about-text p strong { color: var(--text-primary); font-weight: 600; }
+
+.about-tags { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
+.about-tag {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.8rem; font-weight: 500;
+  color: var(--accent-1);
+  background: var(--glow-1);
+  border: 1px solid rgba(124,106,247,0.2);
+  border-radius: 100px; padding: 0.3rem 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+}

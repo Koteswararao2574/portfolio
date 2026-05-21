@@ -1,0 +1,217 @@
+/* =========================================================
+   Hero.css
+   ========================================================= */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 8rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+
+/* ── Background blobs ── */
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+}
+/* Dot grid */
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.6;
+}
+
+.blob {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: 0.3;
+  animation: blobFloat 8s ease-in-out infinite;
+}
+.blob-1 { width: 500px; height: 500px; background: var(--accent-1); top: -100px; right: -100px; animation-delay: 0s; }
+.blob-2 { width: 350px; height: 350px; background: var(--accent-2); bottom: 0;   left: -80px;  animation-delay: -3s; }
+.blob-3 { width: 250px; height: 250px; background: var(--accent-3); top: 40%;   right: 20%;   animation-delay: -6s; }
+
+@keyframes blobFloat {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%      { transform: translate(20px,-20px) scale(1.05); }
+  66%      { transform: translate(-15px,15px) scale(0.95); }
+}
+
+/* ── Grid layout ── */
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+
+/* ── Badge ── */
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent-3);
+  background: rgba(67,232,216,0.08);
+  border: 1px solid rgba(67,232,216,0.2);
+  border-radius: 100px;
+  padding: 0.35rem 0.85rem;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.6s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--accent-3); border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+/* ── Name ── */
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800; line-height: 1.05; letter-spacing: -2px;
+  margin-bottom: 0.5rem;
+  animation: fadeInUp 0.6s 0.1s ease both;
+}
+
+/* ── Typing ── */
+.hero-typing {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  height: 2.2rem;
+  display: flex; align-items: center; gap: 0.4rem;
+  animation: fadeInUp 0.6s 0.2s ease both;
+}
+.typing-word { color: var(--text-primary); }
+.typing-cursor {
+  display: inline-block; width: 3px; height: 1.3em;
+  background: var(--accent-1); border-radius: 2px;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Description ── */
+.hero-desc {
+  font-size: 1rem; line-height: 1.75;
+  color: var(--text-secondary); max-width: 480px;
+  margin-bottom: 2.25rem;
+  animation: fadeInUp 0.6s 0.3s ease both;
+}
+
+/* ── Buttons ── */
+.hero-buttons {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+  animation: fadeInUp 0.6s 0.4s ease both;
+}
+
+/* ── Social icons ── */
+.hero-socials {
+  display: flex; gap: 0.75rem;
+  animation: fadeInUp 0.6s 0.5s ease both;
+}
+.social-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg-card);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; text-decoration: none; color: var(--text-secondary);
+  transition: all var(--transition);
+}
+.social-icon:hover {
+  border-color: var(--accent-1); color: var(--accent-1);
+  transform: translateY(-3px); background: var(--glow-1);
+}
+
+/* ── Avatar / visual side ── */
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeInUp 0.6s 0.2s ease both;
+}
+
+.avatar-orbit {
+  position: relative; width: 340px; height: 340px;
+}
+
+/* Orbit dashed rings */
+.orbit-ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed;
+  pointer-events: none;
+}
+.ring-1 {
+  inset: -14px;
+  border-color: rgba(124,106,247,0.3);
+  animation: spin 20s linear infinite;
+}
+.ring-2 {
+  inset: -30px;
+  border-color: rgba(233,107,245,0.2);
+  animation: spin 15s linear infinite reverse;
+}
+@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+/* Avatar frame */
+.avatar-frame {
+  width: 100%; height: 100%; border-radius: 50%;
+  overflow: hidden;
+  background: var(--grad-main);
+  box-shadow: 0 0 80px rgba(124,106,247,0.4);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.avatar-img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+}
+
+.avatar-placeholder {
+  font-family: var(--font-display);
+  font-size: 5.5rem; font-weight: 800;
+  color: white; letter-spacing: -4px;
+}
+
+/* Floating chips */
+.chip {
+  position: absolute;
+  background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: 100px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem; font-weight: 500; color: var(--text-primary);
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  animation: chipFloat 4s ease-in-out infinite;
+}
+.chip-1 { top: 10px; right: -30px;  animation-delay: 0s;    }
+.chip-2 { bottom: 60px; right: -55px; animation-delay: -1.5s; }
+.chip-3 { top: 50px;  left: -55px;  animation-delay: -2.5s; }
+.chip-4 { bottom: 10px; left: -20px;  animation-delay: -3.5s; }
+
+@keyframes chipFloat {
+  0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}
+}
+
+/* ── Shared fade-in ── */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── Reveal helper (used globally) ── */
+.reveal {
+  opacity:0; transform:translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+  .hero-visual { order: -1; }
+  .hero-desc { margin: 0 auto 2.5rem; }
+  .hero-buttons, .hero-socials { justify-content: center; }
+  .avatar-orbit { width: 220px; height: 220px; }
+  .avatar-placeholder { font-size: 3.5rem; }
+  .chip { display: none; }
+}
